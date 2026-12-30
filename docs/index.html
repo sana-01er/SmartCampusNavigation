@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Campus Navigation</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="logo">📍 Campus<span>Navigator</span></div>
+    <a href="#explore">Explore Map</a>
+</header>
+
+<section class="hero">
+
+    <div class="hero-content">
+        <span class="badge">SMART CAMPUS PROJECT</span>
+
+        <h1>Navigate Your<br>
+        Campus <span>Smarter.</span></h1>
+
+        <p>
+            Discover the easiest way around campus.
+            Find the shortest routes between buildings
+            using intelligent graph algorithms.
+        </p>
+
+        <a href="#navigator" class="hero-btn">
+            Start Navigation →
+        </a>
+    </div>
+
+    <div class="hero-visual">
+        <div class="floating-card card-one">📚 Library</div>
+        <div class="floating-card card-two">💻 Computer Lab</div>
+        <div class="floating-card card-three">🏛️ Auditorium</div>
+        <div class="glow-circle"></div>
+        <div class="hero-pin">📍</div>
+    </div>
+
+</section>
+
+<section class="stats">
+
+    <div class="stat-card">
+        <h2>08</h2>
+        <p>Campus Locations</p>
+    </div>
+
+    <div class="stat-card">
+        <h2>13</h2>
+        <p>Direct Connections</p>
+    </div>
+
+    <div class="stat-card">
+        <h2>01</h2>
+        <p>Shortest Path Algorithm</p>
+    </div>
+
+    <div class="stat-card">
+        <h2>100%</h2>
+        <p>Interactive Demo</p>
+    </div>
+
+</section>
+
+<main id="navigator">
+
+    <div class="heading">
+        <span>SMART NAVIGATION</span>
+        <h2>Find Your Destination</h2>
+        <p>Choose your locations and discover the shortest route.</p>
+    </div>
+
+    <div class="navigation-layout">
+
+        <section class="control-panel">
+
+            <h3>Plan Your Journey 🧭</h3>
+
+            <label>Starting Location</label>
+            <select id="source"></select>
+
+            <button id="swapBtn" class="swap-btn">
+                ⇅ Swap Locations
+            </button>
+
+            <label>Destination</label>
+            <select id="destination"></select>
+
+            <button id="findBtn" class="find-btn">
+                Find Shortest Route →
+            </button>
+
+            <button id="resetBtn" class="reset-btn">
+                Reset Route
+            </button>
+
+            <div id="result" class="result">
+                <h3>Ready to Navigate?</h3>
+                <p>Your route information will appear here.</p>
+            </div>
+
+        </section>
+
+        <section class="map-panel">
+
+            <div class="map-heading">
+                <div>
+                    <h3>Campus Map</h3>
+                    <p>Explore connected locations</p>
+                </div>
+
+                <span class="live-badge">● LIVE DEMO</span>
+            </div>
+
+            <div class="map-container">
+                <svg id="map" viewBox="0 0 700 410"></svg>
+            </div>
+
+            <div class="map-legend">
+                <span>🟢 Campus locations</span>
+                <span>🟠 Selected route</span>
+            </div>
+<!-- ANIMATED NAVIGATION CONTROLS -->
+<div class="navigation-controls">
+
+    <h3>🧭 Live Navigation</h3>
+
+    <div class="navigation-buttons">
+        <button id="startNavigation">▶ Start</button>
+        <button id="pauseNavigation">⏸ Pause</button>
+        <button id="resetNavigation">↻ Reset</button>
+    </div>
+
+    <p id="navigationStatus">
+        Find a route first to start navigation.
+    </p>
+
+</div>
+            <div id="directions" class="directions">
+                <h3>Route Directions</h3>
+                <p>Find a route to see step-by-step directions.</p>
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+<section class="algorithm">
+
+    <span>BEHIND THE TECHNOLOGY</span>
+
+    <h2>Powered by Graph Algorithms</h2>
+
+    <div class="algorithm-cards">
+
+        <div>
+            <h3>01. Graph</h3>
+            <p>Campus buildings are represented as vertices and pathways as weighted edges.</p>
+        </div>
+
+        <div>
+            <h3>02. Dijkstra</h3>
+            <p>The algorithm calculates the minimum distance between two selected locations.</p>
+        </div>
+
+        <div>
+            <h3>03. Navigation</h3>
+            <p>The shortest path and estimated walking time are displayed to the user.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<footer>
+    <h3>CampusNavigator</h3>
+    <p>Smart Campus Navigation System | DSA Project</p>
+    <p>Graph Data Structure · Dijkstra's Algorithm</p>
+</footer>
+
+<!-- EXPLORE CAMPUS SECTION -->
+
+<section class="explore-campus" id="explore">
+
+    <div class="heading">
+        <span>DISCOVER YOUR CAMPUS</span>
+        <h2>Explore Campus in 3D</h2>
+        <p>Discover buildings, explore facilities and choose your destination.</p>
+    </div>
+
+    <div class="explore-layout">
+
+        <!-- CAMPUS MAP -->
+        <div class="isometric-map-panel">
+
+            <div class="explore-toolbar">
+                <div>
+                    <h3>🏫 Campus Explorer</h3>
+                    <p>Click any building to explore</p>
+                </div>
+
+                <span class="map-status">● INTERACTIVE MAP</span>
+            </div>
+
+            <div class="isometric-map" id="isometricMap">
+
+                <div class="campus-ground">
+
+                    <div class="campus-road road-one"></div>
+                    <div class="campus-road road-two"></div>
+
+                    <button class="building library"
+                        data-location="1">
+                        <span class="building-icon">📚</span>
+                        <span>Library</span>
+                    </button>
+
+                    <button class="building cse"
+                        data-location="2">
+                        <span class="building-icon">💻</span>
+                        <span>CSE Block</span>
+                    </button>
+
+                    <button class="building lab"
+                        data-location="3">
+                        <span class="building-icon">🖥️</span>
+                        <span>Computer Lab</span>
+                    </button>
+
+                    <button class="building auditorium"
+                        data-location="4">
+                        <span class="building-icon">🎭</span>
+                        <span>Auditorium</span>
+                    </button>
+
+                    <button class="building canteen"
+                        data-location="5">
+                        <span class="building-icon">🍔</span>
+                        <span>Canteen</span>
+                    </button>
+
+                    <button class="building parking"
+                        data-location="6">
+                        <span class="building-icon">🚗</span>
+                        <span>Parking</span>
+                    </button>
+
+                    <button class="building admin"
+                        data-location="7">
+                        <span class="building-icon">🏢</span>
+                        <span>Admin Block</span>
+                    </button>
+
+                    <button class="building gate"
+                        data-location="0">
+                        <span class="building-icon">🚪</span>
+                        <span>Main Gate</span>
+                    </button>
+
+                    <div class="tree tree-one">🌳</div>
+                    <div class="tree tree-two">🌲</div>
+                    <div class="tree tree-three">🌳</div>
+                    <div class="tree tree-four">🌲</div>
+                    <div class="tree tree-five">🌳</div>
+
+                </div>
+            </div>
+
+            <div class="map-controls">
+                <button id="zoomIn">＋ Zoom In</button>
+                <button id="zoomOut">－ Zoom Out</button>
+                <button id="mapReset">↺ Reset View</button>
+            </div>
+
+        </div>
+
+        <!-- LOCATION INFORMATION -->
+        <div class="location-panel" id="locationPanel">
+
+            <div class="location-icon">📍</div>
+
+            <span class="location-tag">CAMPUS LOCATION</span>
+
+            <h3 id="buildingName">Select a Building</h3>
+
+            <p id="buildingDescription">
+                Click any building on the campus map to explore its details.
+            </p>
+
+            <div class="location-details">
+                <div>
+                    <span>📍</span>
+                    <p>Campus Location</p>
+                </div>
+
+                <div>
+                    <span>🏫</span>
+                    <p id="buildingCategory">Select a location</p>
+                </div>
+            </div>
+
+            <button id="navigateBuilding" disabled>
+                Navigate Here →
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
